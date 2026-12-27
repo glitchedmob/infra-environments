@@ -3,8 +3,7 @@
 **State migration is pending.** The five source repositories still own the live
 resources. Do not apply this checkout. Terragrunt blocks apply and destroy in
 `root.hcl`. Each unit targets a new S3 key under `environments/<unit>/terraform.tfstate`.
-Until migration, a plan can propose creating existing resources or fail because
-upstream outputs are missing.
+Until migration, a plan can propose creating existing resources.
 
 | Path | Scope | Source |
 | --- | --- | --- |

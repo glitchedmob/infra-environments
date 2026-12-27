@@ -4,7 +4,7 @@ ephemeral "random_password" "grafana_admin_password" {
 }
 
 resource "aws_ssm_parameter" "grafana_admin_password" {
-  name             = "/vm-workloads/lz/infra-vm-workloads/grafana/admin-password"
+  name             = "${var.ssm_key_prefix}/grafana/admin-password"
   type             = "SecureString"
   value_wo         = ephemeral.random_password.grafana_admin_password.result
   value_wo_version = 1

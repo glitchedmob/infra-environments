@@ -2,7 +2,7 @@
 
 `network/` manages MikroTik routing, switching, DHCP and firewall rules.
 `proxmox/` manages Proxmox access, images and software-defined networking.
-Both units read the VLAN IDs in `on-prem.hcl`. The old manual S3 sync workflow
+Both units read the VLAN IDs in `networks.hcl`. The old manual S3 sync workflow
 belongs to `infra-on-prem` only. See the [migration warning](../README.md).
 
 ## Credentials

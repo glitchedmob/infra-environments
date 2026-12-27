@@ -2,7 +2,7 @@ locals {
   sdn_networks = {
     lz = {
       zone_id = "tnvlans"
-      vnet_id = "lz"
+      vnet_id = var.proxmox_pools.lz.bridge
       bridge  = "vmbr0"
       tag     = var.network_vlans.lz
       alias   = "lz network"
@@ -10,7 +10,7 @@ locals {
 
     sgfdevs = {
       zone_id = "tnvlans"
-      vnet_id = "sgfdevs"
+      vnet_id = var.proxmox_pools.sgfdevs.bridge
       bridge  = "vmbr0"
       tag     = var.network_vlans.sgfdevs
       alias   = "sgfdevs network"

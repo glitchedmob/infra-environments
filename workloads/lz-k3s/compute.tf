@@ -7,7 +7,7 @@ module "k3s_data_owner" {
   description  = "Persistent data disk owner for ${each.key}"
   tags         = ["tf", "lz", "k3s", "data-owner"]
   node_name    = each.value.node_name
-  pool_id      = local.proxmox_pool_id
+  pool_id      = var.proxmox_pool_id
   datastore_id = "vmdata"
   disk_size_gb = 300
   disk_serial  = "${each.key}-data"
@@ -23,7 +23,7 @@ module "k3s_vm" {
   description = "Managed by OpenTofu for lz workload cluster"
   tags        = ["tf", "lz", "k3s"]
   node_name   = each.value.node_name
-  pool_id     = local.proxmox_pool_id
+  pool_id     = var.proxmox_pool_id
   os_id       = "debian13"
 
   cpu_cores    = each.value.cpu_cores
@@ -33,8 +33,8 @@ module "k3s_vm" {
   data_disks = {
     (local.data_disk_interface) = module.k3s_data_owner[each.key].disk
   }
-  network_bridge = local.vm_network_bridge
-  network_cidr   = local.lz_cidr
+  network_bridge = var.network_bridge
+  network_cidr   = var.network_cidr
   ipv4_address   = each.value.ipv4_address
   vm_user        = local.vm_user
 

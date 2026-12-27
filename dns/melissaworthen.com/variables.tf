@@ -13,3 +13,7 @@ variable "comment" {
   description = "Comment applied to managed DNS records"
   type        = string
 }
+
+variable "netlify_target" {
+  type = string
+}

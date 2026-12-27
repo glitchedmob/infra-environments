@@ -36,3 +36,12 @@ variable "public_edge_b2_application_key" {
   sensitive   = true
   ephemeral   = true
 }
+
+variable "edge" {
+  type = object({
+    zone           = string
+    node           = string
+    headscale_name = string
+    target         = string
+  })
+}

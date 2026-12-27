@@ -10,12 +10,12 @@ output "ssm_private_key_path" {
 
 output "node_02_fqdn" {
   description = "Public DNS hostname for node 02"
-  value       = "${local.node_02_hostname}.${data.cloudflare_zone.levizitting_com.name}"
+  value       = "${var.edge.node}.${data.cloudflare_zone.levizitting_com.name}"
 }
 
 output "node_02_tailscale_host" {
   description = "Tailscale/MagicDNS hostname for node 02"
-  value       = local.node_02_hostname
+  value       = var.edge.node
 }
 
 output "ansible_user" {

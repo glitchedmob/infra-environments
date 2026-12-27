@@ -1,12 +1,3 @@
-locals {
-  network_cidrs = {
-    home       = "192.168.1.0/24"
-    management = "10.0.0.0/24"
-    lz         = "10.20.0.0/22"
-    sgfdevs    = "10.20.4.0/22"
-  }
-}
-
 module "home_network" {
   source = "./modules/network"
 
@@ -16,14 +7,14 @@ module "home_network" {
   }
 
   network_name            = "home"
-  vlan_id                 = var.network_vlans.home
+  vlan_id                 = var.networks.home.vlan
   router_parent_interface = routeros_interface_bridge.router_bridge.name
   switch_parent_interface = routeros_interface_bridge.switch_bridge.name
-  network_cidr            = local.network_cidrs.home
-  gateway_ip              = cidrhost(local.network_cidrs.home, 1)
+  network_cidr            = var.networks.home.cidr
+  gateway_ip              = cidrhost(var.networks.home.cidr, 1)
 
-  dhcp_pool_start = cidrhost(local.network_cidrs.home, 2)
-  dhcp_pool_end   = cidrhost(local.network_cidrs.home, 254)
+  dhcp_pool_start = cidrhost(var.networks.home.cidr, 2)
+  dhcp_pool_end   = cidrhost(var.networks.home.cidr, 254)
 
   switch_bridge_name = routeros_interface_bridge.switch_bridge.name
 
@@ -61,15 +52,14 @@ module "management_network" {
   }
 
   network_name            = "management"
-  vlan_id                 = var.network_vlans.management
+  vlan_id                 = var.networks.management.vlan
   router_parent_interface = routeros_interface_bridge.router_bridge.name
   switch_parent_interface = routeros_interface_bridge.switch_bridge.name
-  network_cidr            = local.network_cidrs.management
-  gateway_ip              = cidrhost(local.network_cidrs.management, 1)
+  network_cidr            = var.networks.management.cidr
+  gateway_ip              = cidrhost(var.networks.management.cidr, 1)
 
-  dhcp_pool_start = cidrhost(local.network_cidrs.management, 100)
-  dhcp_pool_end   = cidrhost(local.network_cidrs.management, 254)
-
+  dhcp_pool_start = cidrhost(var.networks.management.cidr, 100)
+  dhcp_pool_end   = cidrhost(var.networks.management.cidr, 254)
 
   router_bridge_name = routeros_interface_bridge.router_bridge.name
 
@@ -91,24 +81,24 @@ module "management_network" {
   switch_access_ports = []
 
   dns_records = {
-    "x86-node-01" = {
-      ip      = cidrhost(local.network_cidrs.management, 2)
+    (var.proxmox_nodes.x86_01) = {
+      ip      = cidrhost(var.networks.management.cidr, 2)
       comment = "X86 Proxmox Node 01"
     }
-    "x86-node-02" = {
-      ip      = cidrhost(local.network_cidrs.management, 3)
+    (var.proxmox_nodes.x86_02) = {
+      ip      = cidrhost(var.networks.management.cidr, 3)
       comment = "X86 Proxmox Node 02"
     }
-    "x86-node-03" = {
-      ip      = cidrhost(local.network_cidrs.management, 4)
+    (var.proxmox_nodes.x86_03) = {
+      ip      = cidrhost(var.networks.management.cidr, 4)
       comment = "X86 Proxmox Node 03"
     }
     "arm-node-01" = {
-      ip      = cidrhost(local.network_cidrs.management, 5)
+      ip      = cidrhost(var.networks.management.cidr, 5)
       comment = "ARM Proxmox Node 01"
     }
     "arm-node-02" = {
-      ip      = cidrhost(local.network_cidrs.management, 6)
+      ip      = cidrhost(var.networks.management.cidr, 6)
       comment = "ARM Proxmox Node 02"
     }
   }
@@ -123,14 +113,14 @@ module "sgfdevs_network" {
   }
 
   network_name            = "sgfdevs"
-  vlan_id                 = var.network_vlans.sgfdevs
+  vlan_id                 = var.networks.sgfdevs.vlan
   router_parent_interface = routeros_interface_bridge.router_bridge.name
   switch_parent_interface = routeros_interface_bridge.switch_bridge.name
-  network_cidr            = local.network_cidrs.sgfdevs
-  gateway_ip              = cidrhost(local.network_cidrs.sgfdevs, 1)
+  network_cidr            = var.networks.sgfdevs.cidr
+  gateway_ip              = cidrhost(var.networks.sgfdevs.cidr, 1)
 
-  dhcp_pool_start = cidrhost(local.network_cidrs.sgfdevs, 100)
-  dhcp_pool_end   = cidrhost(local.network_cidrs.sgfdevs, 1022)
+  dhcp_pool_start = cidrhost(var.networks.sgfdevs.cidr, 100)
+  dhcp_pool_end   = cidrhost(var.networks.sgfdevs.cidr, 1022)
 
   router_bridge_name = routeros_interface_bridge.router_bridge.name
 
@@ -163,14 +153,14 @@ module "lz_network" {
   }
 
   network_name            = "lz"
-  vlan_id                 = var.network_vlans.lz
+  vlan_id                 = var.networks.lz.vlan
   router_parent_interface = routeros_interface_bridge.router_bridge.name
   switch_parent_interface = routeros_interface_bridge.switch_bridge.name
-  network_cidr            = local.network_cidrs.lz
-  gateway_ip              = cidrhost(local.network_cidrs.lz, 1)
+  network_cidr            = var.networks.lz.cidr
+  gateway_ip              = cidrhost(var.networks.lz.cidr, 1)
 
-  dhcp_pool_start = cidrhost(local.network_cidrs.lz, 100)
-  dhcp_pool_end   = cidrhost(local.network_cidrs.lz, 1022)
+  dhcp_pool_start = cidrhost(var.networks.lz.cidr, 100)
+  dhcp_pool_end   = cidrhost(var.networks.lz.cidr, 1022)
 
   router_bridge_name = routeros_interface_bridge.router_bridge.name
 

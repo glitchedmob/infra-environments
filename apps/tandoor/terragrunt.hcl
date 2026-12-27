@@ -3,14 +3,10 @@ include "root" {
 }
 
 locals {
-  offline = contains(["init", "validate", "fmt", "providers"], get_terraform_command())
-}
-
-dependency "openbao" {
-  config_path  = "../../platform/openbao"
-  skip_outputs = local.offline
+  openbao = read_terragrunt_config("${get_repo_root()}/platform/openbao.hcl").inputs
 }
 
 inputs = {
-  applications_mount_path = local.offline ? null : dependency.openbao.outputs.applications_mount_path
+  openbao_host            = local.openbao.openbao_host
+  applications_mount_path = local.openbao.applications_mount_path
 }

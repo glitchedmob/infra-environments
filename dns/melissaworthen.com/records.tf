@@ -13,7 +13,7 @@ locals {
     apex = {
       name    = "@"
       type    = "CNAME"
-      content = "melissaworthen.netlify.app"
+      content = var.netlify_target
     }
     google_verification = {
       name    = "@"
@@ -23,7 +23,7 @@ locals {
     www = {
       name    = "www"
       type    = "CNAME"
-      content = "melissaworthen.netlify.app"
+      content = var.netlify_target
     }
   }
 }

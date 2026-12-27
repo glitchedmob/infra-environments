@@ -8,7 +8,7 @@ locals {
 }
 
 resource "vultr_firewall_group" "node_02" {
-  description = "${local.node_02_hostname} firewall group"
+  description = "${var.edge.node} firewall group"
 }
 
 resource "vultr_firewall_rule" "node_02" {

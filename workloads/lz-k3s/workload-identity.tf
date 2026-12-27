@@ -7,10 +7,10 @@ locals {
 
   lz_k3s_oidc_provider_arn           = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:oidc-provider/${local.lz_k3s_oidc_issuer}"
   lz_k3s_workload_boundary_arn       = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/lz-k3s/LZK3sKubernetesWorkloadBoundary"
-  external_secrets_ssm_parameter_arn = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/lz/infra-vm-workloads/*"
+  external_secrets_ssm_parameter_arn = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter${var.ssm_key_prefix}/*"
   external_secrets_subject           = "system:serviceaccount:external-secrets:external-secrets"
   openbao_subject                    = "system:serviceaccount:openbao:openbao"
-  openbao_ssm_parameter_arn          = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter/vm-workloads/lz/infra-vm-workloads/openbao-unseal-key"
+  openbao_ssm_parameter_arn          = "arn:aws:ssm:${var.aws_region}:${data.aws_caller_identity.current.account_id}:parameter${var.ssm_key_prefix}/openbao-unseal-key"
 }
 
 resource "aws_iam_role" "external_secrets" {

@@ -80,7 +80,7 @@ locals {
     apex = {
       name    = "@"
       type    = "CNAME"
-      content = "apex-loadbalancer.netlify.com"
+      content = var.netlify_apex
       proxied = false
       ttl     = 1
     }
@@ -150,7 +150,7 @@ locals {
     www = {
       name    = "www"
       type    = "CNAME"
-      content = "levizitting-prod.netlify.app"
+      content = var.netlify_target
       proxied = false
       ttl     = 1
     }

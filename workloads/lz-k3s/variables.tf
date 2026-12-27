@@ -36,3 +36,31 @@ variable "b2_application_key" {
   sensitive   = true
   ephemeral   = true
 }
+
+variable "proxmox_pool_id" {
+  type = string
+}
+
+variable "network_bridge" {
+  type = string
+}
+
+variable "network_cidr" {
+  type = string
+}
+
+variable "k3s_tunnel_name" {
+  type = string
+}
+
+variable "ssm_key_prefix" {
+  type = string
+}
+
+variable "dex_client_secret_paths" {
+  type = map(string)
+}
+
+variable "proxmox_nodes" {
+  type = map(string)
+}

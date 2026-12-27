@@ -1,5 +1,5 @@
 module "headscale_proxmox_auth_keys" {
-  for_each = toset(local.headscale_proxmox_nodes)
+  for_each = toset(var.proxmox_nodes)
   source   = "./modules/pre-auth-key"
 
   user_id                   = headscale_user.proxmox.id
@@ -46,8 +46,8 @@ module "headscale_infra_public_edge_auth_key" {
   reusable                  = false
   ephemeral                 = false
   acl_tags                  = [local.infra_public_edge_tag]
-  ssm_parameter_name        = "/homelab/headscale/infra-public-edge/${local.infra_public_edge_node}-auth-key"
-  ssm_parameter_description = "Headscale pre-auth key for ${local.infra_public_edge_node}"
+  ssm_parameter_name        = "/homelab/headscale/infra-public-edge/${var.infra_public_edge_node}-auth-key"
+  ssm_parameter_description = "Headscale pre-auth key for ${var.infra_public_edge_node}"
   auth_key_rotation_version = 2
 }
 

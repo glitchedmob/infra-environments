@@ -6,6 +6,10 @@ include "dns" {
   path = find_in_parent_folders("dns.hcl")
 }
 
+locals {
+  netlify = read_terragrunt_config(find_in_parent_folders("netlify.hcl")).locals
+}
+
 inputs = {
-  target = "electronuck.netlify.app"
+  target = local.netlify.electronuck
 }

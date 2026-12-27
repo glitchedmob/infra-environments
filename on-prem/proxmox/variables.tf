@@ -30,3 +30,14 @@ variable "proxmox_token_rotation_version" {
 variable "network_vlans" {
   type = map(number)
 }
+
+variable "proxmox_nodes" {
+  type = list(string)
+}
+
+variable "proxmox_pools" {
+  type = map(object({
+    id     = string
+    bridge = string
+  }))
+}

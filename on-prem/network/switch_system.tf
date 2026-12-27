@@ -5,5 +5,5 @@ resource "routeros_system_clock" "switch_clock" {
 
 resource "routeros_ip_dns" "switch_dns" {
   provider = routeros.switch
-  servers  = ["192.168.1.1"]
+  servers  = [cidrhost(var.networks.home.cidr, 1)]
 }
