@@ -4,11 +4,11 @@ remote_state {
   backend = "s3"
 
   config = {
-    bucket         = "levizitting-infra-tf-state"
-    key            = "environments/${path_relative_to_include()}/terraform.tfstate"
-    region         = "us-east-2"
-    dynamodb_table = "terraform-locks"
-    encrypt        = true
+    bucket       = "levizitting-infra-tf-state"
+    key          = "environments/${path_relative_to_include()}/terraform.tfstate"
+    region       = "us-east-2"
+    use_lockfile = true
+    encrypt      = true
   }
 }
 
