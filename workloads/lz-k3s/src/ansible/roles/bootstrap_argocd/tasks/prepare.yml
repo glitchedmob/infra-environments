@@ -1,0 +1,34 @@
+---
+- name: Fetch AWS caller identity
+  amazon.aws.aws_caller_info:
+  register: bootstrap_argocd_aws_caller_info
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: Fetch Argo CD SSM value
+  ansible.builtin.set_fact:
+    bootstrap_argocd_git_deploy_private_key: "{{ lookup('amazon.aws.aws_ssm', ssm_git_deploy_private_key_path) }}"
+  no_log: true
+  run_once: true
+
+- name: Fetch GitHub SSH known hosts
+  ansible.builtin.command:
+    cmd: ssh-keyscan -t ed25519 github.com
+  register: bootstrap_argocd_github_known_hosts
+  changed_when: false
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: Apply required namespaces
+  ansible.builtin.include_tasks: apply-manifest.yml
+  vars:
+    bootstrap_argocd_manifest_name: required namespaces
+    bootstrap_argocd_manifest: "{{ lookup('file', role_path ~ '/files/namespaces.yaml') }}"
+
+- name: Apply AWS runtime ConfigMap
+  ansible.builtin.include_tasks: apply-manifest.yml
+  vars:
+    bootstrap_argocd_manifest_name: AWS runtime ConfigMap
+    bootstrap_argocd_manifest: "{{ lookup('template', role_path ~ '/templates/aws-runtime-configmap.yaml.j2') }}"
