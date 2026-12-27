@@ -7,7 +7,6 @@ variable "aws_region" {
 variable "openbao_host" {
   description = "OpenBao API hostname"
   type        = string
-  default     = "secrets.levizitting.com"
 }
 
 variable "openbao_token" {
@@ -20,7 +19,6 @@ variable "openbao_token" {
 variable "zitadel_domain" {
   description = "ZITADEL API hostname"
   type        = string
-  default     = "id.levizitting.com"
 }
 
 variable "zitadel_jwt_profile_json" {
@@ -38,4 +36,11 @@ variable "applications_mount_path" {
 variable "kubernetes_auth_path" {
   description = "Path of the OpenBao Kubernetes authentication backend"
   type        = string
+}
+
+variable "ses_sender" {
+  type = object({
+    path        = string
+    policy_name = string
+  })
 }

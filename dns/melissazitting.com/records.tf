@@ -2,11 +2,11 @@ locals {
   records = {
     apex = {
       name    = "@"
-      content = "apex-loadbalancer.netlify.com"
+      content = var.netlify_apex
     }
     www = {
       name    = "www"
-      content = "melissaworthen.netlify.app"
+      content = var.netlify_target
     }
   }
 }

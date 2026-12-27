@@ -2,7 +2,7 @@ data "aws_caller_identity" "current" {}
 
 resource "aws_iam_user" "ses" {
   name = "sparky-ses-smtp"
-  path = "/applications/levizitting-com/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "SparkyFitness"

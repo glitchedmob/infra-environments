@@ -12,7 +12,7 @@ locals {
 
   proxmox_image_downloads = merge([
     for image_name, image in local.proxmox_images : {
-      for node_name in local.proxmox_nodes :
+      for node_name in var.proxmox_nodes :
       "${image_name}:${node_name}" => merge(image, {
         image_name   = image_name
         node_name    = node_name

@@ -14,7 +14,6 @@ variable "aws_region" {
 variable "public_edge_target" {
   description = "Target hostname for services routed through the public edge"
   type        = string
-  default     = "public-edge.levizitting.com"
 }
 
 variable "zone_name" {
@@ -24,4 +23,16 @@ variable "zone_name" {
 variable "comment" {
   description = "Comment applied to managed DNS records"
   type        = string
+}
+
+variable "k3s_tunnel_name" {
+  type = string
+}
+
+variable "netlify_apex" {
+  type = string
+}
+
+variable "netlify_target" {
+  type = string
 }

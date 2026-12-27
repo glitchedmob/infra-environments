@@ -37,6 +37,13 @@ variable "switch_password" {
   ephemeral   = true
 }
 
-variable "network_vlans" {
-  type = map(number)
+variable "networks" {
+  type = map(object({
+    vlan = number
+    cidr = string
+  }))
+}
+
+variable "proxmox_nodes" {
+  type = map(string)
 }

@@ -1,13 +1,13 @@
 locals {
   ses_from_address = "id@levizitting.com"
-  ses_policy_arn   = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/levizitting-com/LevizittingComSESSender"
+  ses_policy_arn   = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.ses_sender.path}${var.ses_sender.policy_name}"
 }
 
 data "aws_caller_identity" "current" {}
 
 resource "aws_iam_user" "ses" {
   name = "zitadel-ses-smtp"
-  path = "/applications/levizitting-com/"
+  path = var.ses_sender.path
 
   tags = {
     Application    = "levizitting.com"

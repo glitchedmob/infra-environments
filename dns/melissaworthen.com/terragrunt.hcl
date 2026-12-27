@@ -5,3 +5,11 @@ include "root" {
 include "dns" {
   path = find_in_parent_folders("dns.hcl")
 }
+
+locals {
+  netlify = read_terragrunt_config(find_in_parent_folders("netlify.hcl")).locals
+}
+
+inputs = {
+  netlify_target = local.netlify.melissa
+}

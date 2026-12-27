@@ -1,7 +1,6 @@
 variable "openbao_host" {
   description = "OpenBao API hostname"
   type        = string
-  default     = "secrets.levizitting.com"
 }
 
 variable "openbao_token" {
@@ -14,7 +13,6 @@ variable "openbao_token" {
 variable "zitadel_domain" {
   description = "ZITADEL API hostname"
   type        = string
-  default     = "id.levizitting.com"
 }
 
 variable "zitadel_jwt_profile_json" {

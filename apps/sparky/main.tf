@@ -1,7 +1,7 @@
 locals {
   application_url  = "https://sparky.levizitting.com"
   ses_from_address = "sparky@levizitting.com"
-  ses_policy_arn   = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy/applications/levizitting-com/LevizittingComSESSender"
+  ses_policy_arn   = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:policy${var.ses_sender.path}${var.ses_sender.policy_name}"
 
   secret_versions = {
     runtime = 1

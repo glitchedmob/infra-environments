@@ -4,13 +4,13 @@ data "cloudflare_accounts" "current" {
 
 locals {
   cloudflare_account_id               = one(data.cloudflare_accounts.current.result).id
-  cloudflare_tunnel_token_ssm_path    = "/vm-workloads/lz/infra-vm-workloads/cloudflare-tunnel-token"
+  cloudflare_tunnel_token_ssm_path    = "${var.ssm_key_prefix}/cloudflare-tunnel-token"
   cloudflare_tunnel_token_ssm_version = 1
 }
 
 resource "cloudflare_zero_trust_tunnel_cloudflared" "lz_k3s" {
   account_id = local.cloudflare_account_id
-  name       = "lz-infra-k8s-apps"
+  name       = var.k3s_tunnel_name
   config_src = "cloudflare"
 }
 

@@ -1,6 +1,6 @@
 locals {
   backup_bucket_name = "levizitting-on-prem-k3s-backups"
-  backup_ssm_prefix  = "/vm-workloads/lz/infra-vm-workloads/backups"
+  backup_ssm_prefix  = "${var.ssm_key_prefix}/backups"
   backup_app_password_versions = {
     openbao = 1
     zitadel = 1
