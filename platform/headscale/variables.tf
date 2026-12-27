@@ -9,3 +9,10 @@ variable "headscale_host" {
   type        = string
   default     = "headscale.levizitting.com"
 }
+
+variable "headscale_api_key" {
+  description = "Headscale API key"
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+}

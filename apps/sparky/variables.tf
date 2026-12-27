@@ -10,6 +10,13 @@ variable "openbao_host" {
   default     = "secrets.levizitting.com"
 }
 
+variable "openbao_token" {
+  description = "OpenBao authentication token"
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+}
+
 variable "zitadel_domain" {
   description = "ZITADEL API hostname"
   type        = string

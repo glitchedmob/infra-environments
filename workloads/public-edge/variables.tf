@@ -1,7 +1,21 @@
+variable "vultr_api_token" {
+  description = "Vultr API token"
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+}
+
 variable "vultr_region" {
   description = "Vultr region for VPS"
   type        = string
   default     = "ord"
+}
+
+variable "cloudflare_lz_api_token" {
+  description = "Cloudflare API token"
+  type        = string
+  sensitive   = true
+  ephemeral   = true
 }
 
 variable "aws_region" {

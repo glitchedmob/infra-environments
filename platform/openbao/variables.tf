@@ -9,3 +9,10 @@ variable "openbao_host" {
   type        = string
   default     = "secrets.levizitting.com"
 }
+
+variable "openbao_token" {
+  description = "OpenBao authentication token"
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+}

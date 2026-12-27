@@ -6,6 +6,7 @@ unset PROXMOX_VE_API_TOKEN PM_VE_API_TOKEN
 export AWS_PROFILE="${LZ_AWS_PROFILE:-lz}"
 export AWS_DEFAULT_PROFILE="$AWS_PROFILE"
 export AWS_REGION=us-east-2
+export TF_VAR_aws_profile="$AWS_PROFILE"
 
 strict_env
 
@@ -30,18 +31,18 @@ load_parameters() {
 }
 
 load_parameters \
-  CLOUDFLARE_API_TOKEN=infra-environments/CLOUDFLARE_API_TOKEN \
-  VAULT_TOKEN=infra-app-config/TF_VAR_openbao_token \
+  TF_VAR_cloudflare_lz_api_token=infra-environments/CLOUDFLARE_API_TOKEN \
+  TF_VAR_openbao_token=infra-app-config/TF_VAR_openbao_token \
   TF_VAR_zitadel_jwt_profile_json=infra-app-config/TF_VAR_zitadel_jwt_profile_json \
   TF_VAR_proxmox_api_token=infra-vm-workloads/TF_VAR_proxmox_api_token \
-  B2_APPLICATION_KEY_ID=infra-vm-workloads/TF_VAR_b2_application_key_id \
-  B2_APPLICATION_KEY=infra-vm-workloads/TF_VAR_b2_application_key \
-  HEADSCALE_API_KEY=infra-app-config/TF_VAR_headscale_api_key \
-  UPTIMEKUMA_USERNAME=infra-app-config/TF_VAR_uptimekuma_username \
-  UPTIMEKUMA_PASSWORD=infra-app-config/TF_VAR_uptimekuma_password
+  TF_VAR_b2_application_key_id=infra-vm-workloads/TF_VAR_b2_application_key_id \
+  TF_VAR_b2_application_key=infra-vm-workloads/TF_VAR_b2_application_key \
+  TF_VAR_headscale_api_key=infra-app-config/TF_VAR_headscale_api_key \
+  TF_VAR_uptimekuma_username=infra-app-config/TF_VAR_uptimekuma_username \
+  TF_VAR_uptimekuma_password=infra-app-config/TF_VAR_uptimekuma_password
 
 load_parameters \
-  VULTR_API_KEY=infra-public-edge/TF_VAR_vultr_api_token \
+  TF_VAR_vultr_api_token=infra-public-edge/TF_VAR_vultr_api_token \
   TF_VAR_public_edge_b2_application_key_id=infra-public-edge/TF_VAR_b2_application_key_id \
   TF_VAR_public_edge_b2_application_key=infra-public-edge/TF_VAR_b2_application_key \
   TF_VAR_router_username=infra-on-prem/TF_VAR_router_username \
