@@ -1,0 +1,30 @@
+terraform {
+  required_version = ">= 1.12"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.73"
+    }
+    headscale = {
+      source  = "awlsring/headscale"
+      version = "~> 0.5"
+    }
+    uptimekuma = {
+      source  = "breml/uptimekuma"
+      version = "~> 0.5"
+    }
+    vault = {
+      source  = "hashicorp/vault"
+      version = "~> 5.13"
+    }
+    json-formatter = {
+      source  = "TheNicholi/json-formatter"
+      version = "~> 0.1"
+    }
+    zitadel = {
+      source  = "zitadel/zitadel"
+      version = "~> 3.7"
+    }
+  }
+}
