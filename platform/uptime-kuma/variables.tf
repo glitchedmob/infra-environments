@@ -10,18 +10,6 @@ variable "uptimekuma_endpoint" {
   default     = "https://uptime.levizitting.com"
 }
 
-variable "uptimekuma_username" {
-  description = "Uptime Kuma username"
-  type        = string
-  sensitive   = true
-}
-
-variable "uptimekuma_password" {
-  description = "Uptime Kuma password"
-  type        = string
-  sensitive   = true
-}
-
 variable "proxmox_nodes" {
   type = list(string)
 }
