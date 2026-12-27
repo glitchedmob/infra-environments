@@ -1,0 +1,41 @@
+services:
+  backup:
+    image: ghcr.io/glitchedmob/restic-backup:1.0.0@sha256:a53715a1371eb1d732945d08c06ce14842a6ef3e6e966905c4f45a5f9c32f885
+    # Keep the workspace locked without a parent process swallowing SIGTERM.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        exec 9>/scratch/container.lock
+        flock -n 9
+        exec "$$@"
+      - --
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        umask 077
+        rm -rf /scratch/snapshot
+        resticprofile schedule
+        exec supercronic /scratch/crontab
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    stop_grace_period: 2m
+    mem_limit: 256m
+    cpus: 0.25
+    environment:
+      HOME: /tmp
+      GOMAXPROCS: "1"
+      GOMEMLIMIT: 192MiB
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777
+    volumes:
+      - type: bind
+        source: ../backup
+        target: /etc/backup-common
+        read_only: true
+        bind:
+          create_host_path: false
