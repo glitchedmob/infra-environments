@@ -5,13 +5,6 @@ locals {
     lz         = "10.20.0.0/22"
     sgfdevs    = "10.20.4.0/22"
   }
-
-  network_vlans = {
-    home       = 10
-    management = 11
-    lz         = 12
-    sgfdevs    = 13
-  }
 }
 
 module "home_network" {
@@ -23,7 +16,7 @@ module "home_network" {
   }
 
   network_name            = "home"
-  vlan_id                 = local.network_vlans.home
+  vlan_id                 = var.network_vlans.home
   router_parent_interface = routeros_interface_bridge.router_bridge.name
   switch_parent_interface = routeros_interface_bridge.switch_bridge.name
   network_cidr            = local.network_cidrs.home
@@ -68,7 +61,7 @@ module "management_network" {
   }
 
   network_name            = "management"
-  vlan_id                 = local.network_vlans.management
+  vlan_id                 = var.network_vlans.management
   router_parent_interface = routeros_interface_bridge.router_bridge.name
   switch_parent_interface = routeros_interface_bridge.switch_bridge.name
   network_cidr            = local.network_cidrs.management
@@ -130,7 +123,7 @@ module "sgfdevs_network" {
   }
 
   network_name            = "sgfdevs"
-  vlan_id                 = local.network_vlans.sgfdevs
+  vlan_id                 = var.network_vlans.sgfdevs
   router_parent_interface = routeros_interface_bridge.router_bridge.name
   switch_parent_interface = routeros_interface_bridge.switch_bridge.name
   network_cidr            = local.network_cidrs.sgfdevs
@@ -170,7 +163,7 @@ module "lz_network" {
   }
 
   network_name            = "lz"
-  vlan_id                 = local.network_vlans.lz
+  vlan_id                 = var.network_vlans.lz
   router_parent_interface = routeros_interface_bridge.router_bridge.name
   switch_parent_interface = routeros_interface_bridge.switch_bridge.name
   network_cidr            = local.network_cidrs.lz

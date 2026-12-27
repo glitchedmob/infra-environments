@@ -31,8 +31,8 @@ derp:
     region_name: Headscale
     stun_listen_addr: "0.0.0.0:3478"
     private_key_path: /var/lib/headscale/derp_server_private.key
-    ipv4: {{ public_ipv4 | to_json }}
-    ipv6: {{ public_ipv6 | to_json }}
+    ipv4: {{ ansible_facts.default_ipv4.address | to_json }}
+    ipv6: {{ ansible_facts.default_ipv6.address | to_json }}
   urls: []
   paths: []
   auto_update_enabled: false

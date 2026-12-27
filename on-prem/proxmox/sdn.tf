@@ -4,7 +4,7 @@ locals {
       zone_id = "tnvlans"
       vnet_id = "lz"
       bridge  = "vmbr0"
-      tag     = local.network_vlans.lz
+      tag     = var.network_vlans.lz
       alias   = "lz network"
     }
 
@@ -12,7 +12,7 @@ locals {
       zone_id = "tnvlans"
       vnet_id = "sgfdevs"
       bridge  = "vmbr0"
-      tag     = local.network_vlans.sgfdevs
+      tag     = var.network_vlans.sgfdevs
       alias   = "sgfdevs network"
     }
   }

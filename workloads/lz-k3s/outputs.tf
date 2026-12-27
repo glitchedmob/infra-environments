@@ -1,17 +1,27 @@
 output "workload_vm_ids" {
-  value = module.lz_k3s_cluster.workload_vm_ids
+  value = {
+    for name, vm in module.k3s_vm :
+    name => vm.vm_id
+  }
 }
 
 output "git_deploy_public_key" {
-  value = module.lz_k3s_cluster.git_deploy_public_key
+  value = module.git_deploy_key.public_key
 }
 
 output "ssm_paths" {
-  value = merge(module.lz_k3s_cluster.ssm_paths, {
-    cloudflare_tunnel_token      = aws_ssm_parameter.cloudflare_tunnel_token.name
-    crowdsec_traefik_bouncer_key = aws_ssm_parameter.crowdsec_traefik_bouncer_key.name
-    grafana_admin_password       = aws_ssm_parameter.grafana_admin_password.name
-  })
+  value = {
+    ssh_private_key                = module.ssh_key.ssm_path
+    git_deploy_private_key         = module.git_deploy_key.ssm_path
+    git_deploy_public_key          = module.git_deploy_key.ssm_public_key_path
+    openbao_unseal_key             = aws_ssm_parameter.openbao_unseal_key.name
+    dex_github_oauth_client_secret = aws_ssm_parameter.dex_github_oauth_client_secret.name
+    dex_client_secret_parameters   = { for key, parameter in aws_ssm_parameter.dex_client_secret : key => parameter.name }
+    oauth2_proxy_cookie_secret     = aws_ssm_parameter.oauth2_proxy_cookie_secret.name
+    cloudflare_tunnel_token        = aws_ssm_parameter.cloudflare_tunnel_token.name
+    crowdsec_traefik_bouncer_key   = aws_ssm_parameter.crowdsec_traefik_bouncer_key.name
+    grafana_admin_password         = aws_ssm_parameter.grafana_admin_password.name
+  }
 }
 
 output "cloudflare_tunnel_target" {

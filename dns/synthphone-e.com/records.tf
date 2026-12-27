@@ -1,11 +1,3 @@
-terraform {
-  required_providers {
-    cloudflare = {
-      source = "cloudflare/cloudflare"
-    }
-  }
-}
-
 locals {
   records = {
     "synthphone-e.com"     = "@"
@@ -16,7 +8,7 @@ locals {
 resource "cloudflare_dns_record" "site_aliases" {
   for_each = local.records
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = each.value
   type    = "CNAME"
   content = var.target

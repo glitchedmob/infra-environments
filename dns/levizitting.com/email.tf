@@ -12,7 +12,7 @@ data "aws_sesv2_email_identity_mail_from_attributes" "levizitting_com" {
 }
 
 resource "cloudflare_dns_record" "levizitting_com_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "@"
   type     = "MX"
   content  = "levizitting-com.mail.eo.outlook.com"
@@ -23,7 +23,7 @@ resource "cloudflare_dns_record" "levizitting_com_mx" {
 }
 
 resource "cloudflare_dns_record" "levizitting_com_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "v=spf1 include:spf.protection.outlook.com -all"
@@ -44,7 +44,7 @@ resource "cloudflare_dns_record" "levizitting_com_dkim" {
     }
   }
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = each.value.name
   type    = "CNAME"
   content = each.value.content
@@ -54,7 +54,7 @@ resource "cloudflare_dns_record" "levizitting_com_dkim" {
 }
 
 resource "cloudflare_dns_record" "levizitting_com_dmarc" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_dmarc"
   type    = "TXT"
   content = "v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:re+hxshhippxj8@dmarc.postmarkapp.com; ruf=mailto:me@levizitting.com; fo=1; adkim=s; aspf=r;"
@@ -64,7 +64,7 @@ resource "cloudflare_dns_record" "levizitting_com_dmarc" {
 }
 
 resource "cloudflare_dns_record" "levizitting_com_bimi" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "default._bimi"
   type    = "TXT"
   content = "\"v=BIMI1; l=https://www.levizitting.com/bimi.svg; a=; avp=personal;\""
@@ -74,7 +74,7 @@ resource "cloudflare_dns_record" "levizitting_com_bimi" {
 }
 
 resource "cloudflare_dns_record" "levizitting_com_microsoft_verification" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "MS=8131885B00B43903CD0CBCAEC52D3EFE87939CF7"
@@ -84,7 +84,7 @@ resource "cloudflare_dns_record" "levizitting_com_microsoft_verification" {
 }
 
 resource "cloudflare_dns_record" "levizitting_com_autodiscover" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "autodiscover"
   type    = "CNAME"
   content = "autodiscover.outlook.com"
@@ -105,7 +105,7 @@ resource "cloudflare_dns_record" "email_levizitting_com_mx" {
     }
   }
 
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "email"
   type     = "MX"
   content  = each.value.content
@@ -116,7 +116,7 @@ resource "cloudflare_dns_record" "email_levizitting_com_mx" {
 }
 
 resource "cloudflare_dns_record" "email_levizitting_com_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "email"
   type    = "TXT"
   content = "v=spf1 include:mxlogin.com -all"
@@ -126,7 +126,7 @@ resource "cloudflare_dns_record" "email_levizitting_com_spf" {
 }
 
 resource "cloudflare_dns_record" "email_levizitting_com_dkim" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "x._domainkey.email"
   type    = "TXT"
   content = "v=DKIM1; k=rsa; p=${local.email_dkim_public_key}"
@@ -138,7 +138,7 @@ resource "cloudflare_dns_record" "email_levizitting_com_dkim" {
 resource "cloudflare_dns_record" "email_levizitting_com_access" {
   for_each = toset(["mail", "mailadmin", "webmail"])
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "${each.key}.email"
   type    = "CNAME"
   content = "pixel.mxrouting.net"
@@ -150,7 +150,7 @@ resource "cloudflare_dns_record" "email_levizitting_com_access" {
 resource "cloudflare_dns_record" "levizitting_com_ses_dkim" {
   for_each = toset(data.aws_sesv2_email_identity.levizitting_com.dkim_signing_attributes[0].tokens)
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "${each.value}._domainkey"
   type    = "CNAME"
   content = "${each.value}.dkim.amazonses.com"
@@ -160,7 +160,7 @@ resource "cloudflare_dns_record" "levizitting_com_ses_dkim" {
 }
 
 resource "cloudflare_dns_record" "levizitting_com_ses_mail_from_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = data.aws_sesv2_email_identity_mail_from_attributes.levizitting_com.mail_from_domain
   type     = "MX"
   content  = "feedback-smtp.${var.aws_region}.amazonses.com"
@@ -171,7 +171,7 @@ resource "cloudflare_dns_record" "levizitting_com_ses_mail_from_mx" {
 }
 
 resource "cloudflare_dns_record" "levizitting_com_ses_mail_from_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = data.aws_sesv2_email_identity_mail_from_attributes.levizitting_com.mail_from_domain
   type    = "TXT"
   content = "v=spf1 include:amazonses.com -all"

@@ -1,6 +1,10 @@
 ---
-plugin: cloud.terraform.terraform_provider
-binary_path: "tofu"
-state_file: ""
-project_path: ../tf
-search_child_modules: true
+all:
+  hosts:
+    x86-vps-node-02:
+      ansible_user: admin
+      public_ssh_host: x86-vps-node-02.levizitting.com
+      tailscale_ssh_host: x86-vps-node-02
+      ssm_private_key_path: /homelab/x86-vps-node-01/ssh-private-key
+      tailscale_login_server: https://headscale.levizitting.com
+      ssm_tailscale_authkey_path: /homelab/headscale/infra-public-edge/x86-vps-node-02-auth-key

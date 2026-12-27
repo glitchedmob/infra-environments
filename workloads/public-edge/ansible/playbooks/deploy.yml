@@ -32,6 +32,12 @@
         ansible_ssh_private_key: "{{ ansible_ssh_private_key }}"
       no_log: true
 
+    - name: Read the edge node's public network addresses
+      ansible.builtin.setup:
+        gather_subset:
+          - "!all"
+          - network
+
     - name: Load backup credentials once
       ansible.builtin.set_fact:
         backup_parameters: "{{ lookup('amazon.aws.ssm_parameter', ssm_backup_prefix, bypath=true, recursive=true) }}"

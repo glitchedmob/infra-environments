@@ -1,15 +1,3 @@
-terraform {
-  required_providers {
-    aws = {
-      source = "hashicorp/aws"
-    }
-
-    cloudflare = {
-      source = "cloudflare/cloudflare"
-    }
-  }
-}
-
 locals {
   records = {
     "hello-nginx" = {
@@ -22,35 +10,35 @@ locals {
     id = {
       name    = "id"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     k8s_oidc_lz = {
       name    = "k8s-oidc-lz"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     "test-service" = {
       name    = "test-service"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     finances = {
       name    = "finances"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     mealie = {
       name    = "mealie"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -148,14 +136,14 @@ locals {
     mcp = {
       name    = "mcp"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
     sparky = {
       name    = "sparky"
       type    = "CNAME"
-      content = var.k3s_tunnel_target
+      content = local.k3s_tunnel_target
       proxied = true
       ttl     = 1
     }
@@ -172,7 +160,7 @@ locals {
 resource "cloudflare_dns_record" "core" {
   for_each = local.records
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = each.value.name
   type    = each.value.type
   content = each.value.content
@@ -182,7 +170,7 @@ resource "cloudflare_dns_record" "core" {
 }
 
 resource "cloudflare_zone_setting" "websockets" {
-  zone_id    = var.zone_id
+  zone_id    = data.cloudflare_zone.this.id
   setting_id = "websockets"
   value      = "on"
 }

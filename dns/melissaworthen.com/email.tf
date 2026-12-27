@@ -1,5 +1,5 @@
 resource "cloudflare_dns_record" "melissaworthen_com_mx" {
-  zone_id  = var.zone_id
+  zone_id  = data.cloudflare_zone.this.id
   name     = "@"
   type     = "MX"
   content  = "melissaworthen-com.mail.eo.outlook.com"
@@ -10,7 +10,7 @@ resource "cloudflare_dns_record" "melissaworthen_com_mx" {
 }
 
 resource "cloudflare_dns_record" "melissaworthen_com_spf" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "v=spf1 include:spf.protection.outlook.com -all"
@@ -31,7 +31,7 @@ resource "cloudflare_dns_record" "melissaworthen_com_dkim" {
     }
   }
 
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = each.value.name
   type    = "CNAME"
   content = each.value.content
@@ -41,7 +41,7 @@ resource "cloudflare_dns_record" "melissaworthen_com_dkim" {
 }
 
 resource "cloudflare_dns_record" "melissaworthen_com_dmarc" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "_dmarc"
   type    = "TXT"
   content = "v=DMARC1; p=none; pct=100; rua=mailto:re+vkpmbl0w3qm@dmarc.postmarkapp.com; sp=none; adkim=s; aspf=r;"
@@ -51,7 +51,7 @@ resource "cloudflare_dns_record" "melissaworthen_com_dmarc" {
 }
 
 resource "cloudflare_dns_record" "melissaworthen_com_microsoft_verification" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "@"
   type    = "TXT"
   content = "MS=ms43290222"
@@ -61,7 +61,7 @@ resource "cloudflare_dns_record" "melissaworthen_com_microsoft_verification" {
 }
 
 resource "cloudflare_dns_record" "melissaworthen_com_autodiscover" {
-  zone_id = var.zone_id
+  zone_id = data.cloudflare_zone.this.id
   name    = "autodiscover"
   type    = "CNAME"
   content = "autodiscover.outlook.com"

@@ -1,6 +1,8 @@
 terraform {
   required_version = ">= 1.12"
 
+  backend "s3" {}
+
   required_providers {
     vultr = {
       source  = "vultr/vultr"
@@ -17,10 +19,6 @@ terraform {
     cloudflare = {
       source  = "cloudflare/cloudflare"
       version = "~> 5.29"
-    }
-    ansible = {
-      source  = "ansible/ansible"
-      version = "~> 1.5"
     }
     writeonly = {
       source  = "glitchedmob/writeonly"
