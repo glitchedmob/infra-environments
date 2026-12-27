@@ -6,12 +6,15 @@ variable "router_host" {
 variable "router_username" {
   description = "MikroTik Router API username"
   type        = string
+  sensitive   = true
+  ephemeral   = true
 }
 
 variable "router_password" {
   description = "MikroTik Router API password"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
 
 variable "switch_host" {
@@ -23,12 +26,15 @@ variable "switch_username" {
   description = "MikroTik Switch API username"
   type        = string
   default     = "admin"
+  sensitive   = true
+  ephemeral   = true
 }
 
 variable "switch_password" {
   description = "MikroTik Switch API password"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
 
 variable "network_vlans" {

@@ -1,0 +1,52 @@
+export TG_TF_PATH=tofu
+
+unset AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_SECURITY_TOKEN
+unset AWS_WEB_IDENTITY_TOKEN_FILE AWS_ROLE_ARN AWS_ROLE_SESSION_NAME
+unset PROXMOX_VE_API_TOKEN PM_VE_API_TOKEN
+export AWS_PROFILE="${LZ_AWS_PROFILE:-lz}"
+export AWS_DEFAULT_PROFILE="$AWS_PROFILE"
+export AWS_REGION=us-east-2
+export TF_VAR_aws_profile="$AWS_PROFILE"
+
+strict_env
+
+load_parameters() {
+  local prefix=/infra/lz binding name values value
+  local names=()
+  for binding in "$@"; do
+    names+=("$prefix/${binding#*=}")
+  done
+
+  values=$(aws ssm get-parameters --with-decryption --no-cli-pager --output json --names "${names[@]}")
+  for binding in "$@"; do
+    name="$prefix/${binding#*=}"
+    value=$(jq -er --arg name "$name" '
+      .Parameters[] | select(.Name == $name) | .Value | select(type == "string" and length > 0)
+    ' <<< "$values") || {
+      log_error "Missing or empty SSM parameter: $name"
+      return 1
+    }
+    export "${binding%%=*}=$value"
+  done
+}
+
+load_parameters \
+  TF_VAR_cloudflare_lz_api_token=infra-environments/CLOUDFLARE_API_TOKEN \
+  TF_VAR_openbao_token=infra-app-config/TF_VAR_openbao_token \
+  TF_VAR_zitadel_jwt_profile_json=infra-app-config/TF_VAR_zitadel_jwt_profile_json \
+  TF_VAR_proxmox_api_token=infra-vm-workloads/TF_VAR_proxmox_api_token \
+  TF_VAR_b2_application_key_id=infra-vm-workloads/TF_VAR_b2_application_key_id \
+  TF_VAR_b2_application_key=infra-vm-workloads/TF_VAR_b2_application_key \
+  TF_VAR_headscale_api_key=infra-app-config/TF_VAR_headscale_api_key \
+  TF_VAR_uptimekuma_username=infra-app-config/TF_VAR_uptimekuma_username \
+  TF_VAR_uptimekuma_password=infra-app-config/TF_VAR_uptimekuma_password
+
+load_parameters \
+  TF_VAR_vultr_api_token=infra-public-edge/TF_VAR_vultr_api_token \
+  TF_VAR_public_edge_b2_application_key_id=infra-public-edge/TF_VAR_b2_application_key_id \
+  TF_VAR_public_edge_b2_application_key=infra-public-edge/TF_VAR_b2_application_key \
+  TF_VAR_router_username=infra-on-prem/TF_VAR_router_username \
+  TF_VAR_router_password=infra-on-prem/TF_VAR_router_password \
+  TF_VAR_switch_username=infra-on-prem/TF_VAR_switch_username \
+  TF_VAR_switch_password=infra-on-prem/TF_VAR_switch_password \
+  TF_VAR_proxmox_root_password=infra-on-prem/X86_NODE_01_SSH_PASS

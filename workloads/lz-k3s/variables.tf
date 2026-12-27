@@ -7,6 +7,7 @@ variable "proxmox_api_token" {
   description = "Proxmox API token in form user@realm!token=secret"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
 
 variable "aws_region" {
@@ -15,20 +16,23 @@ variable "aws_region" {
   default     = "us-east-2"
 }
 
-variable "cloudflare_api_token" {
+variable "cloudflare_lz_api_token" {
   description = "Cloudflare API token with tunnel management permissions"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
 
 variable "b2_application_key_id" {
   description = "Backblaze B2 application key ID for Terraform bucket management"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
 
 variable "b2_application_key" {
   description = "Backblaze B2 application key for Terraform bucket management"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }

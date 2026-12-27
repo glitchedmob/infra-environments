@@ -18,6 +18,7 @@ variable "proxmox_root_password" {
   description = "Proxmox root password"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
 
 variable "proxmox_token_rotation_version" {

@@ -7,8 +7,8 @@ belongs to `infra-on-prem` only. See the [migration warning](../README.md).
 
 ## Credentials
 
-The existing SSM parameters are in `us-east-2`. The root `.envrc` does not load
-these credentials.
+The root `.envrc.example` shows how to load the router and switch credentials
+and the node 1 Proxmox password from SSM in `us-east-2`. Ansible loads its SSH key separately.
 
 Store these parameters as `SecureString` under `/infra/lz/infra-on-prem/`:
 

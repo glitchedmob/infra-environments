@@ -14,12 +14,14 @@ variable "uptimekuma_username" {
   description = "Uptime Kuma username"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
 
 variable "uptimekuma_password" {
   description = "Uptime Kuma password"
   type        = string
   sensitive   = true
+  ephemeral   = true
 }
 
 variable "proxmox_nodes" {
